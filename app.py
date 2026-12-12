@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 
-# Configure Streamlit page
+# Configure the Streamlit page
 st.set_page_config(page_title="Payment Methods Survey Dashboard", layout="wide")
 
 st.title("💳 Analytics Dashboard: Payment Method Preferences")
@@ -11,15 +11,15 @@ st.write("Interactive dynamic visualization of university student survey respons
 # Load and clean data (configured for deployment and local testing)
 @st.cache_data
 def load_clean_data():
-    # Target Google Drive path (for Colab environments) or local path fallback
+    # Target path locally or fallback to Drive
     file_path = 'PaymentMethodPrefer.csv'
     try:
         df = pd.read_csv(file_path)
     except FileNotFoundError:
         try:
-            df = pd.read_csv('/content/drive/MyDrive/PaymentMethodPrefer.csv')
+            df = pd.read_csv('/content/drive/MyDrive/PaymentMethodPreference.csv')
         except FileNotFoundError:
-            st.error("Dataset file not found! Please place 'PaymentMethodPrefer.csv' in the same directory as this script.")
+            st.error("Dataset file not found! Please place 'PaymentMethodPrefer.csv' in the same directory as this script, or verify your Google Drive connection.")
             return pd.DataFrame()
 
     # Dynamically drop email columns
@@ -27,7 +27,7 @@ def load_clean_data():
     if email_cols:
         df = df.drop(columns=email_cols)
 
-    # Map 11 columns to easy-to-use names
+    # Map 11 columns to clean standard names
     column_mapping = {
         'Timestamp': 'timestamp',
         'Gender': 'gender',
@@ -43,7 +43,7 @@ def load_clean_data():
     }
     df = df.rename(columns=column_mapping)
 
-    # Remove Bengali text and extract English values
+    # Extract clean English values by removing Bengali translation parts
     def clean_text(val):
         if isinstance(val, str):
             if '(' in val:
